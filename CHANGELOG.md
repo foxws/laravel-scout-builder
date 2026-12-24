@@ -2,6 +2,18 @@
 
 All notable changes to `laravel-scout-builder` will be documented in this file.
 
+## 2.2.0 - 2026-12-24
+
+- Filter values with leading zeros, like `00123`, and numbers too long for an integer now stay strings. Before, casting changed them, so filters on postcodes, phone numbers or long ids matched the wrong records. `42`, `-5` and `12.5` are cast as before.
+
+**Upgrading:** a filter that relied on `007` becoming `7` now gets `"007"`. Cast it yourself in a callback or custom filter.
+
+### What's Changed
+
+* Keep numbers as strings when casting would change them by @francoism90 in https://github.com/foxws/laravel-scout-builder/pull/31
+
+**Full Changelog**: https://github.com/foxws/laravel-scout-builder/compare/2.1.0...2.2.0
+
 ## 2.1.0 - 2026-11-23
 
 This release requires Laravel Scout 11.10 or newer.
