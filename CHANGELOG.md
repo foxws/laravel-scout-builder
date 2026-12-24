@@ -2,6 +2,20 @@
 
 All notable changes to `laravel-scout-builder` will be documented in this file.
 
+## 2.2.1 - 2026-12-24
+
+- Empty values in a list, such as `filter[tags][]=`, are now dropped instead of crashing the search with a `TypeError` on Typesense. Filters that are `nullable()` keep them.
+- An array as a filter's operator is now rejected with an `InvalidQuery` exception instead of an "Array to string conversion" error.
+
+### What's Changed
+
+* Reject malformed filter values instead of crashing by @francoism90 in https://github.com/foxws/laravel-scout-builder/pull/32
+* build(deps): bump shivammathur/setup-php from 2.40.0 to 2.41.0 by @dependabot\[bot\] in https://github.com/foxws/laravel-scout-builder/pull/30
+* build(deps): bump stefanzweifel/git-auto-commit-action from 7.2.1 to 7.3.1 by @dependabot\[bot\] in https://github.com/foxws/laravel-scout-builder/pull/29
+* build(deps): bump stefanzweifel/changelog-updater-action from 1.13.3 to 1.13.4 by @dependabot\[bot\] in https://github.com/foxws/laravel-scout-builder/pull/28
+
+**Full Changelog**: https://github.com/foxws/laravel-scout-builder/compare/2.2.0...2.2.1
+
 ## 2.2.0 - 2026-12-24
 
 - Filter values with leading zeros, like `00123`, and numbers too long for an integer now stay strings. Before, casting changed them, so filters on postcodes, phone numbers or long ids matched the wrong records. `42`, `-5` and `12.5` are cast as before.
@@ -102,12 +116,12 @@ This release requires PHP 8.5 or newer and Laravel 13. PHP 8.4 and Laravel 12 ar
 ### What's Changed
 
 * Add Docusaurus documentation site by @francoism90 in https://github.com/foxws/laravel-scout-builder/pull/7
-* build(deps): bump actions/deploy-pages from 4 to 5 by @dependabot[bot] in https://github.com/foxws/laravel-scout-builder/pull/12
-* build(deps): bump pnpm/action-setup from 4 to 6 by @dependabot[bot] in https://github.com/foxws/laravel-scout-builder/pull/11
-* build(deps): bump actions/setup-node from 4 to 7 by @dependabot[bot] in https://github.com/foxws/laravel-scout-builder/pull/10
-* build(deps): bump actions/upload-pages-artifact from 3 to 5 by @dependabot[bot] in https://github.com/foxws/laravel-scout-builder/pull/9
-* build(deps): bump actions/checkout from 4 to 7 by @dependabot[bot] in https://github.com/foxws/laravel-scout-builder/pull/8
-* build(deps): bump react from 19.2.8 to 19.3.0 in /website by @dependabot[bot] in https://github.com/foxws/laravel-scout-builder/pull/13
+* build(deps): bump actions/deploy-pages from 4 to 5 by @dependabot\[bot\] in https://github.com/foxws/laravel-scout-builder/pull/12
+* build(deps): bump pnpm/action-setup from 4 to 6 by @dependabot\[bot\] in https://github.com/foxws/laravel-scout-builder/pull/11
+* build(deps): bump actions/setup-node from 4 to 7 by @dependabot\[bot\] in https://github.com/foxws/laravel-scout-builder/pull/10
+* build(deps): bump actions/upload-pages-artifact from 3 to 5 by @dependabot\[bot\] in https://github.com/foxws/laravel-scout-builder/pull/9
+* build(deps): bump actions/checkout from 4 to 7 by @dependabot\[bot\] in https://github.com/foxws/laravel-scout-builder/pull/8
+* build(deps): bump react from 19.2.8 to 19.3.0 in /website by @dependabot\[bot\] in https://github.com/foxws/laravel-scout-builder/pull/13
 * Update docs front matter for laravel-docs integration by @francoism90 in https://github.com/foxws/laravel-scout-builder/pull/14
 * Remove Docusaurus website and deploy-docs workflow by @francoism90 in https://github.com/foxws/laravel-scout-builder/pull/15
 
@@ -117,13 +131,13 @@ This release requires PHP 8.5 or newer and Laravel 13. PHP 8.4 and Laravel 12 ar
 
 ### What's Changed
 
-* build(deps): bump dependabot/fetch-metadata from 3.0.0 to 3.1.0 by @dependabot[bot] in https://github.com/foxws/laravel-scout-builder/pull/4
+* build(deps): bump dependabot/fetch-metadata from 3.0.0 to 3.1.0 by @dependabot\[bot\] in https://github.com/foxws/laravel-scout-builder/pull/4
 * Enhance ScoutBuilder with caching for search and filters by @francoism90 in https://github.com/foxws/laravel-scout-builder/pull/6
-* build(deps): bump actions/checkout from 6 to 7 by @dependabot[bot] in https://github.com/foxws/laravel-scout-builder/pull/5
+* build(deps): bump actions/checkout from 6 to 7 by @dependabot\[bot\] in https://github.com/foxws/laravel-scout-builder/pull/5
 
 ### New Contributors
 
-* @dependabot[bot] made their first contribution in https://github.com/foxws/laravel-scout-builder/pull/4
+* @dependabot\[bot\] made their first contribution in https://github.com/foxws/laravel-scout-builder/pull/4
 
 **Full Changelog**: https://github.com/foxws/laravel-scout-builder/compare/0.0.4...1.0.0
 
