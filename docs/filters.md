@@ -238,7 +238,8 @@ It gets the value after the builder handled it, which differs from a `FormReques
   `null` never reach the filter, which also drops its default. Ignored values
   never reach it either.
 - **Values are cast.** `42` is an integer and `true` a boolean, so use rules like
-  `integer` and `boolean` instead of `string`. `007` has become `7`.
+  `integer` and `boolean` instead of `string`. Numbers with
+  leading zeros, like `007`, or too long for an integer stay strings.
 - **Values are split.** `a,b` is an array, so use `array` with a rule per item for
   several values, or `->delimiter('')` to keep the string.
 - **Keep `required`.** Laravel skips rules such as `Rule::in()` for an empty value.

@@ -144,11 +144,12 @@ class ScoutBuilderRequest extends Request
         if (is_string($value)) {
             $trimmedValue = trim($value);
 
-            if ($trimmedValue !== '' && preg_match('/^-?\d+$/', $trimmedValue) === 1) {
+            // Numbers an integer can't hold as written, like "007" or a long id, stay strings.
+            if ((string) (int) $trimmedValue === $trimmedValue) {
                 return (int) $trimmedValue;
             }
 
-            if ($trimmedValue !== '' && preg_match('/^-?\d+\.\d+$/', $trimmedValue) === 1) {
+            if (preg_match('/^-?(?:0|[1-9]\d*)\.\d+$/', $trimmedValue) === 1) {
                 return (float) $trimmedValue;
             }
 
