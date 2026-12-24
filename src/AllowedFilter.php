@@ -222,7 +222,7 @@ class AllowedFilter
                 continue;
             }
 
-            if (! $this->isIgnored($item)) {
+            if (! $this->isIgnored($item) && ($this->nullable || $item !== null)) {
                 $remainingProperties[$key] = $item;
             }
         }
