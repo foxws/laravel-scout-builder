@@ -761,3 +761,23 @@ it('keeps an existing where not in constraint', function () {
 
     expect($builder->whereNotIns)->toBe(['status' => ['draft', 'archived']]);
 });
+
+it('drops null values inside an array value unless the filter is nullable', function (string $method, array $value, array $wheres, array $whereIns) {
+    $queryBuilder = ScoutBuilder::for(SearchablePost::class, Request::create('/', 'GET', [
+        'filter' => ['category' => $value],
+    ]))->allowedFilters(AllowedFilter::{$method}('category'));
+
+    expect($queryBuilder->getScoutBuilder()->wheres)->toBe($wheres)
+        ->and($queryBuilder->getScoutBuilder()->whereIns)->toBe($whereIns);
+})->with([
+    'exact, only null' => ['exact', ['null'], [], []],
+    'exact, null and a value' => ['exact', ['null', 'news'], [['field' => 'category', 'operator' => '=', 'value' => 'news']], []],
+    'in, only null' => ['in', ['null'], [], []],
+    'in, null and a value' => ['in', ['null', 'news'], [], ['category' => ['news']]],
+]);
+
+it('throws when the operator of a dynamic operator payload is not a scalar', function () {
+    ScoutBuilder::for(SearchablePost::class, Request::create('/', 'GET', [
+        'filter' => ['price' => ['operator' => ['gt'], 'value' => '10']],
+    ]))->allowedFilters(AllowedFilter::dynamicOperator('price'));
+})->throws(InvalidFilterValue::class);

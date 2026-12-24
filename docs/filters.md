@@ -253,7 +253,7 @@ You can chain these onto any `AllowedFilter` to fine-tune its behaviour:
 | Modifier | What it does |
 |---|---|
 | `->default(...)` | Value used when the filter is missing from the request |
-| `->nullable()` | Allow `null` through (skipped by default) |
+| `->nullable()` | Allow `null` through, also inside a list (skipped by default) |
 | `->ignore(...)` | Remove specific values; the filter is skipped when nothing is left |
 | `->delimiter(...)` | Change the multi-value separator (default `,`) |
 

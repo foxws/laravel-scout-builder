@@ -44,7 +44,7 @@ class FiltersOperator implements Filter
             return [$this->operator, $value];
         }
 
-        if (is_array($value) && array_key_exists('operator', $value) && array_key_exists('value', $value)) {
+        if (is_array($value) && is_scalar($value['operator'] ?? null) && array_key_exists('value', $value)) {
             $operator = FilterOperator::fromToken((string) $value['operator']);
 
             if (! $operator instanceof FilterOperator) {
