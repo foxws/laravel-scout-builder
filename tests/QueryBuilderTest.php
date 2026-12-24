@@ -97,6 +97,17 @@ it('parses sorts and typed filters from the request', function () {
         ]);
 });
 
+it('keeps numbers as strings when casting would change them', function (string $value) {
+    $request = ScoutBuilderRequest::fromRequest(Request::create('/', 'GET', ['filter' => ['code' => $value]]));
+
+    expect($request->filters()->all())->toBe(['code' => $value]);
+})->with([
+    'leading zeros' => '00123',
+    'negative with leading zeros' => '-007',
+    'decimal with leading zeros' => '007.5',
+    'too long for an integer' => '99999999999999999999',
+]);
+
 it('does not recompute the search term once it has been resolved on an instance', function () {
     $request = ScoutBuilderRequest::fromRequest(Request::create('/', 'GET', [
         'query' => 'foo',
